@@ -69,7 +69,7 @@ footer{background:var(--ink);color:#fff;padding:30px 0}footer .w{display:flex;ga
 const $=i=>document.getElementById(i),mk=(t,c,x)=>{let e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 // One audio engine. Every channel of a clip starts together, so switching only changes gain.
 let ctx,cur=null,tok=0;const have={};
-async function bytes(dir,f){if(location.protocol!='file:'){let r=await fetch(`${dir}/${f}.mp3`);if(!r.ok)throw r.status;return r.arrayBuffer()}
+async function bytes(dir,f){if(location.protocol!='file:'&&!window.PRIVATE){let r=await fetch(`${dir}/${f}.mp3`);if(!r.ok)throw r.status;return r.arrayBuffer()}
 if(!(window.CLIPS&&CLIPS[dir]))await new Promise((y,n)=>{let s=mk('script');s.src=dir+'.js';s.onload=y;s.onerror=n;document.head.append(s)});return Uint8Array.from(atob(CLIPS[dir][f]),x=>x.charCodeAt(0)).buffer}
 function halt(){tok++;if(!cur)return;let c=cur;cur=null;c.nodes.forEach(n=>{n.g.gain.setTargetAtTime(0,ctx.currentTime,.008);n.s.stop(ctx.currentTime+.06)});c.ui.leds.forEach(e=>e.style.setProperty('--l','0%'));c.ui.idle()}
 const pos=()=>cur?Math.max(0,ctx.currentTime-cur.at)%cur.len:0;
