@@ -27,7 +27,18 @@ nav.tape{display:grid;grid-template-columns:repeat(4,1fr);margin-top:26px;transf
 section{padding:84px 0;border-top:2px solid var(--ink)}
 .fil{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 34px}.fil button,.chips label{min-height:46px;padding:0 18px;border:2px solid var(--ink);background:none;font-weight:650;cursor:pointer;display:inline-flex;align-items:center}.fil button[aria-pressed=true],.chips label:has(:checked){background:var(--ink);color:#fff}
 #names{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:2px 26px;font-size:clamp(25px,3.5vw,48px);font-weight:700;font-stretch:78%;line-height:1.16;letter-spacing:-.015em}
-#names li{transition:opacity .2s}#names li.off{opacity:.2}
+#names li{transition:opacity .2s}.has li{color:#4a5455}
+#names button{border:0;background:none;padding:0 6px;margin:0 -6px;min-height:44px;font-weight:inherit;font-stretch:inherit;letter-spacing:inherit;line-height:inherit;color:var(--ink);cursor:pointer;text-align:left}
+#names button::before{content:"";display:inline-block;border-left:.42em solid;border-block:.27em solid transparent;margin-right:.24em;vertical-align:.06em}#names button:hover{background:var(--ink);color:#fff}
+#names button[aria-pressed=true]{background:var(--tape);color:var(--pen)}#names button[aria-pressed=true]::before{border:0;width:.36em;height:.42em;border-inline:.12em solid;vertical-align:.02em}
+.hint{font-size:20px;margin-top:16px}.priv{background:var(--pen);color:#fff;font-weight:650;padding:10px 0}
+#dock{position:fixed;inset:auto 0 0;background:var(--deep);border-top:2px solid var(--ink);z-index:5;padding:14px 0 calc(14px + env(safe-area-inset-bottom))}#dock[hidden]{display:none}.docked{padding-bottom:var(--dh,150px)}
+#dock .w{display:grid;grid-template-columns:minmax(230px,1.1fr) 3fr auto;gap:24px;align-items:center}
+.who .tape{display:inline-block;font-size:30px;line-height:1;padding:7px 14px 5px;transform:rotate(-.8deg)}.who p{font-weight:600;margin-top:6px;line-height:1.3}
+.takes{display:flex;gap:6px;margin-top:6px}.takes:empty{display:none}.takes button,.act button{min-height:44px;padding:0 14px;border:2px solid var(--ink);background:none;font-weight:700;cursor:pointer}.takes button[aria-pressed=true],#dstop{background:var(--ink);color:#fff}
+.act{display:flex;gap:8px}#dch{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.dc{border:0;background:#dfe2e0;padding:0;min-height:62px;font-weight:700;font-size:15px;line-height:1.1;cursor:pointer;display:grid;grid-template-rows:18px 1fr;min-width:0}.dc[aria-pressed=true]{background:var(--ink);color:#fff}.dc span:last-child{display:grid;place-items:center;padding:4px}
+.bar{background:var(--well);padding:4px;display:block}.bar i{display:block;height:100%;background:linear-gradient(90deg,#46d06a 75%,#ffc53a 75% 91.67%,#ff4b3a 91.67%);clip-path:inset(0 calc(100% - var(--l,0%)) 0 0);-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(4.1667% - 2px),transparent calc(4.1667% - 2px) 4.1667%);mask:repeating-linear-gradient(90deg,#000 0 calc(4.1667% - 2px),transparent calc(4.1667% - 2px) 4.1667%)}#names li.off{opacity:.2}
 .tool{display:grid;grid-template-columns:5fr 6fr;gap:20px 56px;padding:32px 0;border-top:1px solid var(--mute)}.tools{margin-top:36px}.tool h3{font-size:clamp(28px,3.2vw,44px);font-weight:750;line-height:1.05;letter-spacing:-.025em}.tool p{max-width:56ch;font-size:18px}.tool a{display:inline-flex;min-height:44px;align-items:center;font-weight:700;text-underline-offset:5px}
 .book{display:grid;grid-template-columns:7fr 5fr;gap:64px}form{display:grid;gap:22px;margin-top:32px}
 .f{display:grid;gap:6px;font-weight:650}.f input,.f textarea{border:0;background:var(--tape);min-height:54px;padding:12px 14px;width:100%;font-weight:400}.f input::placeholder,.f textarea::placeholder{color:#5d6566}
@@ -35,7 +46,7 @@ fieldset{border:0;padding:0;min-width:0}.book>*,.f,form{min-width:0}.f input{min
 .book img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;display:block;filter:grayscale(1)}.book figcaption{font-size:30px;line-height:1;padding:12px 16px;margin:-24px 0 0 20px;position:relative;width:max-content;max-width:90%;transform:rotate(-1.2deg)}
 #out{background:var(--tape);padding:22px;margin-top:24px;white-space:pre-line}#out b{display:block;margin-bottom:6px}
 footer{background:var(--ink);color:#fff;padding:30px 0}footer .w{display:flex;gap:10px 28px;flex-wrap:wrap;align-items:center}footer a{min-height:44px;display:flex;align-items:center}
-@media(max-width:800px){.w{padding:0 18px}.intro,.tool,.book{grid-template-columns:1fr}.intro{gap:28px;margin-top:28px}.top{padding:34px 0 50px}section{padding:58px 0}nav a{font-size:21px}.chs{gap:6px}.desk{padding:10px 10px 0}.strip{margin:10px -10px 0}.on{font-size:12px}.strip span{font-size:20px}.book{gap:40px}#names{gap:2px 18px}}
+@media(max-width:800px){.w{padding:0 18px}.intro,.tool,.book{grid-template-columns:1fr}.intro{gap:28px;margin-top:28px}.top{padding:34px 0 50px}section{padding:58px 0}nav a{font-size:21px}.chs{gap:6px}.desk{padding:10px 10px 0}.strip{margin:10px -10px 0}.on{font-size:12px}.strip span{font-size:20px}.book{gap:40px}#names{gap:2px 18px}#dock{padding-top:10px}#dock .w{grid-template-columns:1fr auto;gap:10px 12px}#dch{grid-column:1/-1;grid-row:2;gap:5px}.dc{font-size:13px;min-height:58px}.who .tape{font-size:25px;padding:6px 10px 4px}.who p{font-size:15px}.act button{padding:0 11px}}
 @media(max-width:360px){h1{font-size:48px}.fil button,.chips label{padding:0 13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#names li{transition:none}}
 </style></head><body>
@@ -45,28 +56,52 @@ footer{background:var(--ink);color:#fff;padding:30px 0}footer .w{display:flex;ga
 <div class="intro" id="listen"><div><p>I’m Wesley Davis. I mix front of house, run production, and build tools for both.</p><button class="play" id="play">Play the desk</button><p class="note" id="msg" role="status">Then press a channel to hear it alone. Demo song, made with a synthesizer.</p></div>
 <div class="desk"><div class="chs" id="chs"></div><div class="strip tape" aria-hidden="true"><span>FOH</span><span>FOH + Crowd</span><span>Vox</span><span>Drums</span><span>Bass</span></div></div></div>
 </div></div>
-<section id="credits"><div class="w"><h2>Who I’ve worked for</h2><div class="fil" id="fil" role="group" aria-label="Filter by role"></div><ul id="names"></ul></div></section>
+<section id="credits"><div class="w"><h2>Who I’ve worked for</h2><p class="hint" id="hint" hidden>Press a name with an arrow to hear the mix.</p><div class="fil" id="fil" role="group" aria-label="Filter by role"></div><ul id="names"></ul></div></section>
 <section id="tools"><div class="w"><h2>Things I’m building</h2><div class="tools">
 <div class="tool"><h3>Tour Tapes</h3><div><p>Private board tapes for the people who made it. Coming soon.</p><a href="https://latouring.github.io/tourtapes/">See Tour Tapes</a></div></div>
 <div class="tool"><h3>OpenProduction</h3><div><p>Open where we connect. Protected where we innovate.</p><a href="https://openproduction.github.io/">See OpenProduction</a></div></div></div></div></section>
 <section id="book"><div class="w"><div class="book"><div><h2>Got a tour coming up?</h2><form id="form"><label class="f">Artist or tour<input name="artist" required autocomplete="off"></label><label class="f">Dates<input name="dates" required placeholder="Rough is fine" autocomplete="off"></label><fieldset><legend>What do you need?</legend><div class="chips"><label><input type="checkbox" name="need" value="Front of house">Front of house</label><label><input type="checkbox" name="need" value="Monitors">Monitors</label><label><input type="checkbox" name="need" value="Production management">Production</label><label><input type="checkbox" name="need" value="Tour management">Tour management</label></div></fieldset><button class="play" style="justify-self:start">Write the email</button></form><div id="out" role="status" hidden></div></div>
 <figure><img src="img/wesley-davis.jpg" alt="Portrait of Wesley Davis" width="1000" height="1500" loading="lazy"><figcaption class="tape">“LA” is for Louisiana</figcaption></figure></div></div></section>
 </main><footer><div class="w"><span>Wesley “LA” Davis</span><a href="https://thewesleydavis.com/">Full résumé site</a><a href="https://www.instagram.com/thewesleydavis/">Instagram</a><a href="https://www.linkedin.com/in/thewesleydavis">LinkedIn</a></div></footer>
+<aside id="dock" aria-label="Now playing" hidden><div class="w"><div class="who"><span class="tape" id="dn"></span><p id="ds" role="status"></p><div class="takes" id="takes"></div></div><div id="dch"></div><div class="act"><button id="dnext">Next</button><button id="dstop">Stop</button></div></div></aside>
+<script src="tracks.js"></script>
 <script>
-const $=i=>document.getElementById(i),A=['foh','foh-crowd','vox','drums','bass'],N=['FOH','FOH + Crowd','Vox','Drums','Bass'];let ctx,nodes=[],on=false,sel=0,busy=false;
-N.forEach((n,i)=>{let b=document.createElement('button');b.className='ch';b.setAttribute('aria-label','Hear '+n);b.innerHTML='<span class="led"><i></i></span><span class="on"></span>';b.onclick=()=>{sel=i;paint();if(!on)start()};$('chs').append(b)});
-const ch=[...document.querySelectorAll('.ch')];
-function paint(){ch.forEach((b,i)=>{b.setAttribute('aria-pressed',i==sel);b.querySelector('.on').textContent=i==sel?'ON':'HEAR'});nodes.forEach((n,i)=>n.g.gain.setTargetAtTime(i==sel?1:0,ctx.currentTime,.01))}
-async function start(){if(busy)return;busy=true;$('play').textContent='Loading';try{if(navigator.audioSession)navigator.audioSession.type='playback';if(!ctx){let c=new(window.AudioContext||webkitAudioContext)();c.resume();
-let bufs=await Promise.all(A.map(async s=>{let r=await fetch('audio/'+s+'.mp3');if(!r.ok)throw r.status;return c.decodeAudioData(await r.arrayBuffer())}));ctx=c;let at=c.currentTime+.08;
-nodes=bufs.map(b=>{let s=c.createBufferSource(),a=c.createAnalyser(),g=c.createGain();s.buffer=b;s.loop=true;a.fftSize=2048;g.gain.value=0;s.connect(a);a.connect(g);g.connect(c.destination);s.start(at);return{a,g,d:new Float32Array(2048),v:0}})}
-await ctx.resume();on=true;$('play').textContent='Stop';paint();tick()}catch(e){$('msg').textContent='The demo song could not load. Try again.';$('play').textContent='Play the desk'}busy=false}
-async function stop(){on=false;await ctx.suspend();$('play').textContent='Play the desk';ch.forEach(b=>b.querySelector('i').style.setProperty('--l','0%'))}
-function tick(){if(!on)return;nodes.forEach((n,i)=>{n.a.getFloatTimeDomainData(n.d);let p=0;for(let x of n.d)p=Math.max(p,Math.abs(x));let l=Math.max(0,Math.min(1,(20*Math.log10(p+1e-6)+48)/48));n.v=Math.max(l,n.v-.012);ch[i].querySelector('i').style.setProperty('--l',Math.round(n.v*24)/24*100+'%')});requestAnimationFrame(tick)}
-$('play').onclick=()=>on?stop():start();paint();
+const $=i=>document.getElementById(i),mk=(t,c,x)=>{let e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+// One audio engine. Every channel of a clip starts together, so switching only changes gain.
+let ctx,cur=null,tok=0;const have={};
+async function bytes(dir,f){if(location.protocol!='file:'){let r=await fetch(`${dir}/${f}.mp3`);if(!r.ok)throw r.status;return r.arrayBuffer()}
+if(!(window.CLIPS&&CLIPS[dir]))await new Promise((y,n)=>{let s=mk('script');s.src=dir+'.js';s.onload=y;s.onerror=n;document.head.append(s)});return Uint8Array.from(atob(CLIPS[dir][f]),x=>x.charCodeAt(0)).buffer}
+function halt(){tok++;if(!cur)return;let c=cur;cur=null;c.nodes.forEach(n=>{n.g.gain.setTargetAtTime(0,ctx.currentTime,.008);n.s.stop(ctx.currentTime+.06)});c.ui.leds.forEach(e=>e.style.setProperty('--l','0%'));c.ui.idle()}
+const pos=()=>cur?Math.max(0,ctx.currentTime-cur.at)%cur.len:0;
+async function run(dir,files,ui,sel=0,from=0){halt();let t=tok;ui.busy();try{ctx=ctx||new(window.AudioContext||webkitAudioContext)();ctx.resume();if(navigator.audioSession)navigator.audioSession.type='playback';
+let bufs=await Promise.all(files.map(async f=>ctx.decodeAudioData(await bytes(dir,f))));if(t!=tok)return;let len=Math.min(...bufs.map(b=>b.duration)),at=ctx.currentTime+.06;
+let nodes=bufs.map(b=>{for(let c=0;c<b.numberOfChannels;c++){let d=b.getChannelData(c),n=Math.min(480,d.length>>1),e=Math.min(d.length,Math.floor(len*b.sampleRate));for(let i=0;i<n;i++){d[i]*=i/n;d[e-1-i]*=i/n}}
+let s=ctx.createBufferSource(),a=ctx.createAnalyser(),g=ctx.createGain();s.buffer=b;s.loop=true;s.loopEnd=len;a.fftSize=2048;g.gain.value=0;s.connect(a);a.connect(g);g.connect(ctx.destination);s.start(at,from%len);return{s,a,g,d:new Float32Array(2048),v:0}});
+cur={nodes,ui,len,at:at-from%len};pick(sel);ui.live();tick(cur)}catch(e){if(t==tok)ui.fail()}}
+function pick(i){if(cur){cur.sel=i;cur.nodes.forEach((n,k)=>n.g.gain.setTargetAtTime(k==i?1:0,ctx.currentTime,.01))}}
+function tick(c){if(cur!=c)return;c.nodes.forEach((n,i)=>{n.a.getFloatTimeDomainData(n.d);let p=0;for(let x of n.d)p=Math.max(p,Math.abs(x));n.v=Math.max(0,Math.min(1,(20*Math.log10(p+1e-6)+48)/48),n.v-.012);c.ui.leds[i].style.setProperty('--l',Math.round(n.v*24)/24*100+'%')});requestAnimationFrame(()=>tick(c))}
+// Front desk, demo song
+const A=['foh','foh-crowd','vox','drums','bass'],N=['FOH','FOH + Crowd','Vox','Drums','Bass'],MSG=$('msg').textContent;let sel=0;
+N.forEach((n,i)=>{let b=mk('button','ch');b.setAttribute('aria-label','Hear '+n);b.innerHTML='<span class="led"><i></i></span><span class="on"></span>';b.onclick=()=>{sel=i;paint();cur&&cur.ui==desk?pick(i):run('audio',A,desk,sel)};$('chs').append(b)});
+const ch=[...document.querySelectorAll('.ch')],desk={leds:ch.map(b=>b.querySelector('i')),busy(){$('play').textContent='Loading';$('msg').textContent=MSG},live(){$('play').textContent='Stop'},idle(){$('play').textContent='Play the desk'},fail(){$('play').textContent='Play the desk';$('msg').textContent='The demo song could not load. Try again.'}};
+function paint(){ch.forEach((b,i)=>{b.setAttribute('aria-pressed',i==sel);b.querySelector('.on').textContent=i==sel?'ON':'HEAR'})}
+$('play').onclick=()=>{if(cur&&cur.ui==desk)halt();else{shut();run('audio',A,desk,sel)}};paint();
+// Artist clips, listed in tracks.js
+const T=window.TRACKS||[],by=n=>T.find(t=>t.artist==n);let now=null,take=0,chan='FOH';
+function mark(){document.querySelectorAll('#names button').forEach(b=>b.setAttribute('aria-pressed',!!now&&b.dataset.n==now.artist))}
+function shut(){if(cur||now)halt();now=null;$('dock').hidden=true;document.body.classList.remove('docked');mark()}
+function hear(t,k=0,from=0){now=t;take=k;let tk=t.takes[k],i=Math.max(0,tk.ch.findIndex(c=>c[0]==chan));$('dn').textContent=t.artist;
+$('takes').replaceChildren(...(t.takes.length>1?t.takes.map((x,j)=>{let b=mk('button','',x.name);b.setAttribute('aria-pressed',j==k);b.onclick=()=>j!=take&&hear(t,j,pos());return b}):[]));
+let bs=tk.ch.map(([n],j)=>{let b=mk('button','dc'),m=mk('span','bar');m.append(mk('i'));b.append(m,mk('span','',n));b.setAttribute('aria-label','Hear '+n);b.setAttribute('aria-pressed',j==i);b.onclick=()=>{chan=n;bs.forEach(x=>x.setAttribute('aria-pressed',x==b));i=j;pick(j)};return b});$('dch').replaceChildren(...bs);
+$('dock').hidden=false;mark();document.body.classList.add('docked');document.body.style.setProperty('--dh',$('dock').offsetHeight+'px');
+let line=s=>$('ds').textContent=s;run(tk.dir,tk.ch.map(c=>c[1]),{leds:bs.map(b=>b.querySelector('i')),busy(){line('Loading '+t.song)},live(){line(t.song);pick(i)},idle(){},fail(){line('Could not load this one. Press the name to try again.')}},i,from)}
+$('dstop').onclick=()=>{let n=now;shut();let b=[...document.querySelectorAll('#names button')].find(b=>b.dataset.n==n.artist);b&&b.focus({preventScroll:true})};
+$('dnext').onclick=()=>{let o=C.map(c=>by(c[0])).filter(Boolean);hear(o[(o.indexOf(now)+1)%o.length])};
+addEventListener('keydown',e=>{if(e.key=='Escape'&&now)$('dstop').click()});addEventListener('resize',()=>now&&document.body.style.setProperty('--dh',$('dock').offsetHeight+'px'));
 const C=[["Ruel", "PFM"], ["NEEDTOBREATHE", "F"], ["Wilder Woods", "TF"], ["Morgan Evans", "PF"], ["Flatland Cavalry", "F"], ["Marc Scibilia", "PF"], ["Maverick City Music", "F"], ["Crowder", "F"], ["The National Parks", "TF"], ["Gabby Barrett", "PF"], ["Hardy", "PF"], ["Josh Baldwin", "F"], ["Zach Williams", "S"], ["Andy Mineo", "F"], ["Frankie Ballard", "F"], ["ZZ Ward", "TPF"], ["Chris Lane", "PF"], ["Morgan Saint", "TPF"], ["Jana Kramer", "TPF"], ["Cassadee Pope", "F"], ["Chris August", "TPF"], ["Colton Dixon", "F"], ["Family Force 5", "TPF"], ["Finding Favour", "F"], ["Love & The Outcome", "TPF"], ["Luminate", "TPF"], ["Natasha Owens", "PF"], ["Relient K", "F"], ["Ryan Follese", "TPF"], ["Sidewalk Prophets", "F"]],R=[['All',''],['Front of house','F'],['Production','P'],['Tour management','T'],['Monitors','M'],['System','S']];
-C.forEach(([n,r])=>{let l=document.createElement('li');l.textContent=n;l.dataset.r=r;$('names').append(l)});
-R.forEach(([n,k],i)=>{let b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',!i);b.onclick=()=>{document.querySelectorAll('#fil button').forEach(x=>x.setAttribute('aria-pressed',x==b));document.querySelectorAll('#names li').forEach(l=>{let off=k&&!l.dataset.r.includes(k);l.classList.toggle('off',off);off?l.setAttribute('aria-hidden','true'):l.removeAttribute('aria-hidden')})};$('fil').append(b)});
+C.forEach(([n,r])=>{let l=mk('li'),t=by(n);if(t){let b=mk('button','',n);b.dataset.n=n;b.setAttribute('aria-label','Play '+n+', '+t.song);b.onclick=()=>now==t&&cur?shut():hear(t);l.append(b)}else l.textContent=n;l.dataset.r=r;$('names').append(l)});
+if(T.length){$('hint').hidden=false;$('names').classList.add('has');mark()}if(window.PRIVATE){let p=mk('div','priv'),w=mk('div','w',PRIVATE);p.append(w);document.body.prepend(p)}
+R.forEach(([n,k],i)=>{let b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',!i);b.onclick=()=>{document.querySelectorAll('#fil button').forEach(x=>x.setAttribute('aria-pressed',x==b));document.querySelectorAll('#names li').forEach(l=>{let off=k&&!l.dataset.r.includes(k);l.classList.toggle('off',off);l.inert=!!off})};$('fil').append(b)});
 $('form').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),v=k=>(f.get(k)||'').trim(),to='info@lamixing.co',body=`Artist or tour: ${v('artist')}\nDates: ${v('dates')}\nNeeds: ${f.getAll('need').join(', ')||'Not sure yet'}\n`,o=$('out');
 o.innerHTML='<b>Your email app should open with this filled in.</b>';o.append(`If it doesn’t, send this to ${to}:\n\n${body}`);o.hidden=false;location.href=`mailto:${to}?subject=${encodeURIComponent('Dates: '+v('artist'))}&body=${encodeURIComponent(body.replace(/\n/g,'\r\n'))}`};
 </script></body></html>
